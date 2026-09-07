@@ -19,9 +19,6 @@ async function listendb(callback){
         orderByChild("date"),
         startAt(Date.now())
     );
-    onChildAdded(inbox, (snapshot)=>{
-        callback(snapshot.key, snapshot.val());
-    });
     onChildChanged(inbox, (snapshot)=>{
         callback(snapshot.key, snapshot.val());
     });
@@ -50,16 +47,18 @@ let lastColor = null;
 
 function profile(a, b){
     if(b==="default"){
-        style(a, "default-profile");
+        style(a.children[0], "default-profile");
         const color = ["rgb(80, 220, 160)","rgb(160,80,220)","rgb(80,140,240)","rgb(240,90,100)"];
-        let newColor;
-        do{newColor = color[Math.floor(Math.random()*color.length)];}
+        const colorX = ["rgb(140, 247, 201)","rgb(203, 142, 249)","rgb(146, 186, 252)","rgb(253, 155, 162)"];
+        let newColor,newColorX;
+        do{const x = Math.floor(Math.random()*color.length);
+            newColor = color[x];newColorX = colorX[x];}
         while(newColor === lastColor);
         lastColor = newColor;
-        a.style.backgroundColor = newColor;
+        a.style.background = `radial-gradient(${newColor}, ${newColorX})`;
     }
     else {
-        a.style.backgroundImage = `url('${b}')`;
+        a.children[0].style.backgroundImage = `url('${b}')`;
     }
 }
 function chattime(a) {
@@ -73,6 +72,7 @@ function chattime(a) {
   return `${Math.floor(diffMs / 31557600000)}y`;
 }
 function inboxitem(data){
+    const iconcont = document.createElement("div");
     const icon = document.createElement("div");
     const fn = div("", "inb-name", data.fullname);
     const sbtext = user.username == data.sender? `<text id="sbtext">You:&nbsp;</text>`+data.content:data.content;
@@ -114,8 +114,10 @@ function inboxitem(data){
     content.dataset.type = data.type || "";
     const type = content.dataset.type;
     content.id = type===""? data.username:data.username+"-"+type;
-    content.append(icon);
-    profile(icon, data.profile);
+    iconcont.append(icon);
+    iconcont.classList.add("inb-icon-cont");
+    content.append(iconcont);
+    profile(iconcont, data.profile);
     icon.classList.add("inb-icon");
     content.innerHTML+= fn+st;
     content.append(io);
@@ -138,7 +140,7 @@ function inboxitem(data){
             $("chat-title").textContent = data.fullname;
             hide($("no-chat"));
             show($("chat-label"), $("chat-box"));
-            profile($("chat-icon"), data.profile);
+            profile($("chat-icon-cont"), data.profile);
             chatcont.style["grid-template-rows"] = "2.5rem 1fr";
             document.querySelectorAll(".inbox-item").forEach((item) => {
                 item.style.backgroundColor = "";
@@ -258,7 +260,7 @@ window.chatAdded = false;
 function loadInbox(){
     authForm("hide");
     show(inboxwrapper, inboxcont, chatcont);
-    profile($("inbox-icon"), user.profile);
+    profile($("inbox-icon-cont"), user.profile);
     inboxtitle.textContent = user.fullname;
     user.inbox && Object.keys(user.inbox).forEach((k)=>{
         const msg = user.inbox[k];
