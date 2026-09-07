@@ -156,7 +156,7 @@ app.post("/chats", requireAuth(), wrap(async (req, res) => {
   const snap = await db.ref(`chats/${chatKey(username, partner)}`).orderByChild("date").once("value");
   if (!snap.exists()) return;
   const chats = {};
-  snap.forEach((c) => chats[c.key] = c.val());
+  snap.forEach((c) => { chats[c.key] = c.val(); });
   res.json({ status: 200, chats });
 }));
 
