@@ -1,9 +1,8 @@
 import "dotenv/config";
 import express from "express";
 import path from "path";
-import { initializeApp, getApps, cert } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getDatabase } from "firebase-admin/database";
+import db from './includes/db.js';
 import argon2 from "argon2";
 import crypto from "crypto";
 import cookieParser from "cookie-parser";
@@ -12,17 +11,6 @@ const app = express();
 app.use(express.json(), cookieParser(), express.urlencoded({ extended: true }));
 app.use(express.static(path.join(import.meta.dirname, "public")));
 
-if (!getApps().length) {
-  initializeApp({
-    credential: cert({
-      projectId: process.env.FIREBASE_PROJECT_ID,
-      clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
-      privateKey: process.env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-    }),
-    databaseURL: process.env.PUBLIC_FIREBASE_DATABASE_URL,
-  });
-}
-const db = getDatabase();
 
 const error = (res, status, msg) => res.json({ status, msg });
 const invalid = (u) => u === 0 || u === 1;
