@@ -2,7 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { getAuth } from "firebase-admin/auth";
-import db from './includes/db.js';
+import { db } from './includes/db.js';
 import argon2 from "argon2";
 import crypto from "crypto";
 import cookieParser from "cookie-parser";
