@@ -3,5 +3,13 @@
     "short_name": "Textbit",
     "start_url": "/",
     "scope": "/",
-    "display": "standalone"
+    "display": "standalone",
+    "icons": [
+        {
+            "src": "/res/iconx.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
 }
