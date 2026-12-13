@@ -1,0 +1,7 @@
+{
+    "name": "Textbit",
+    "short_name": "Textbit",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone"
+}
