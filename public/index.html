@@ -1,74 +1,12 @@
 <html>
     <head>
         <title>Textbit</title>
-        <meta name="theme-color" content="white">
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-        <link rel="stylesheet" href="styles.css"/>
-        <link rel="icon" href="res/iconx.png"/>
+        <link rel="stylesheet" href="css/styles.css"/>
+        <link rel="icon" href="/res/iconx.png"/>
     </head>
     <body>
-        <div id="auth-content" hidden>
-            <div id="auth-level">
-                <div id="auth-icon"></div>
-                <div id="auth-title">Welcome to Textbit</div>
-            </div>
-            <div id="auth-msg"></div>
-            <form id="auth-form">
-                <div id="fn-label" class="label" hidden>Fullname</div>
-                <input id="fullname" hidden/>
-                <div class="label">Username</div>
-                <input id="username"/>
-                <div class="label">Password</div>
-                <input id="password" type="password"/>
-                <input id="submit" type="submit"/>
-            </form>
-            <div id="auth-alt">or&nbsp<div id="auth-switch">create an account</div></div>
-        </div>
-        <div id="inbox-wrapper" hidden>
-        <div id="inbox-content" class="content-full" hidden>
-            <div id="inbox-label" class="inbox-label">
-                <div id="inbox-icon-cont"><div id="inbox-icon"></div></div>
-                <div id="inbox-title"></div>
-                <div id="inbox-option" class="option"></div>
-            </div>
-            <div id="search-box" class="inbox-cont">
-                <input id="search" placeholder="Search for people" spellcheck="false"/>
-                <div id="search-clear" hidden></div>
-            </div>
-            <div id="search-content" class="inbox-cont" hidden>
-                <div id="search-loading">
-                    <div class="dot"></div><div class="dot"></div>
-                    <div class="dot"></div><div class="dot"></div>
-                    <div class="dot"></div>
-                </div>
-                <div id="search-error" hidden></div>
-            </div>
-            <div id="inbox-chats"></div>
-            <div id="settings" hidden>
-                <div id="sign-out" class="set-items">Sign out</div>
-            </div>
-        </div>
-        <div id="chat-content" class="content-half" hidden>
-            <div id="chat-label" hidden>
-                <div id="chat-icon-cont"><div id="chat-icon"></div></div>
-                <div id="chat-title"></div>
-                <div id="chat-close" class="option"></div>
-                <div id="chat-option" class="option"></div>
-            </div>
-            <div id="chat-box" hidden>
-                <div id="chat-messages"></div>
-                <div id="chat-input">
-                    <input id="message" placeholder="Type a message" spellcheck="false"/>
-                    <div id="send"></div>
-                </div>
-            </div>
-            <div id="no-chat">
-                <div id="no-chat-text">No chat opened</div>
-                <div id="no-chat-subtext">Select a person to start a conversation</div>
-            </div>
-        </div>
-        </div>
-        <script src="base.js"></script>
-        <script type="module" src="script.js"></script>
+        <div id="cont"></div>
+        <script type="module" src="js/script.js"></script>
     </body>
 </html>

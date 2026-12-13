@@ -2,10 +2,10 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { getAuth } from "firebase-admin/auth";
-import { db } from './includes/db.js';
 import argon2 from "argon2";
-import crypto from "crypto";
+import crypto from "node:crypto";
 import cookieParser from "cookie-parser";
+import db from "./firebase.js";
 
 const app = express();
 app.use(express.json(), cookieParser(), express.urlencoded({ extended: true }));
@@ -14,51 +14,45 @@ app.use(express.static(path.join(import.meta.dirname, "public")));
 
 const error = (res, status, msg) => res.json({ status, msg });
 const invalid = (u) => u === 0 || u === 1;
-const getVal = async (p) => (await db.ref(p).once("value")).val();
 const chatKey = (a, b) => [a, b].sort().join("-");
 const wrap = (fn) => async (...args) => {
   try { await fn(...args); } catch { error(args[1], 500, "Internal server error"); }
 };
 
-async function insertdb(field, name, data, unique = 1) {
-  return db.ref(`${field}/${name}`).transaction((e) => (unique && e !== null ? undefined : data));
-}
-
-async function newsession(res, username) {
+async function newsession(res, uid) {
   const session = crypto.randomUUID();
   const expires = Date.now() + 24 * 60 * 60 * 1000;
-  const data = await insertdb("sessions", session, { username, expires });
+  const data = await db.insert(`sessions/${session}`, { uid, expires });
+  if (!data) return;
   res.cookie("session", session, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     expires: new Date(expires),
   });
-  return data.committed;
+  return data;
 }
 
 async function getsession(session) {
-  const data = await getVal(`sessions/${session}`);
+  const data = await db.get(`sessions/${session}`);
   if (!data) return 0;
-  return data.expires < Date.now() ? 1 : data.username;
+  return data.expires < Date.now() ? 1 : data.uid;
 }
 
-// Resolves req.username from the session cookie. On an invalid/expired
-// session, calls `fail(res)` (default: send nothing, matching prior routes
-// that just returned without a response) instead of calling next().
 const requireAuth = (fail = () => {}) => wrap(async (req, res, next) => {
-  const username = await getsession(req.cookies?.session);
-  if (invalid(username)) {
-    if (username === 1) await db.ref(`sessions/${req.cookies.session}`).remove();
+  const uid = await getsession(req.cookies?.session);
+  if (invalid(uid)) {
+    if (uid === 1) await db.remove(`sessions/${req.cookies.session}`);
     return fail(res);
   }
-  req.username = username;
+  req.uid = uid;
   next();
 });
 
 app.post("/search", wrap(async (req, res) => {
   const { username } = req.body;
-  const data = username && await getVal(`users/${username}`);
+  const uid = await db.get(`usernames/${username}`);
+  const data = username && uid && await db.get(`users/${uid}`);
   if (!data) return error(res, 404, "User not found");
   res.json({ status: 200, fullname: data.fullname, profile: data.profile });
 }));
@@ -66,61 +60,59 @@ app.post("/search", wrap(async (req, res) => {
 app.post("/signup", wrap(async (req, res) => {
   const { fullname, username, password } = req.body;
   const hashed = await argon2.hash(password);
-  const data = await insertdb("users", username, { fullname, profile: "default", password: hashed });
-  if (!data.committed) return error(res, 400, "Username not available");
-  if (await newsession(res, username)) res.json({ status: 200 });
+  const uid = crypto.randomUUID();
+  const data = await db.insert(`usernames/${username}`, uid);
+  if (!data) return error(res, 400, "Username not available");
+  await db.insert(`users/${uid}`, { username, fullname, profile: "default", password: hashed });
+  if (await newsession(res, uid)) res.json({ status: 200 });
 }));
 
 app.get("/session", requireAuth((res) => error(res, 401, "No session")), wrap(async (req, res) => {
-  const { username } = req;
-  const data = await getVal(`users/${username}`);
-  if (!data) return;
-
-  const knowns = Object.keys(data.knowns && typeof data.knowns === "object" ? data.knowns : {});
-  const klist = Object.fromEntries(await Promise.all(knowns.map(async (k) => {
-    const kd = (await getVal(`users/${k}`)) || {};
-    return [k, { fullname: kd.fullname, profile: kd.profile }];
-  })));
-
-  const rawInbox = await getVal(`inboxes/inbox-${username}`);
-  const inboxdata = rawInbox && typeof rawInbox === "object" ? rawInbox : {};
-  const partnerKeys = Object.keys(inboxdata);
-  await Promise.all(partnerKeys.map(async (k) => {
-    const kd = (await getVal(`users/${k}`)) || {};
-    inboxdata[k].fullname = kd.fullname || k;
-    inboxdata[k].profile = kd.profile || "";
-  }));
-  const sortedInboxData = Object.fromEntries(
-    partnerKeys
-      .sort((a, b) => (inboxdata[b].date || 0) - (inboxdata[a].date || 0))
-      .map((k) => [k, inboxdata[k]])
-  );
-
-  res.json({
-    status: 200, username, fullname: data.fullname, profile: data.profile,
-    knowns: klist, inbox: sortedInboxData,
-  });
+  const { uid } = req;
+  const userdata = await db.get(`users/${uid}`);
+  if (!userdata) return;
+  const knowns = await db.get(`knowns/${uid}`);
+  const knownUids = knowns ? Object.keys(knowns) : [];
+  
+  const users = await Promise.all(knownUids.map(knownUid => db.get(`users/${knownUid}`)));
+  const knownList = users.map((user, index) => {
+    if (!user) return null;
+    const { password, ...safeuser } = user;
+    return { uid: knownUids[index], ...safeuser };
+  }).filter(Boolean);
+  const { password, ...safeUserdata } = userdata;
+  return res.json({ status: 200, uid, userdata:safeUserdata, knownList });
 }));
 
 app.post("/signin", wrap(async (req, res) => {
   const { username, password } = req.body;
-  const data = await getVal(`users/${username}`);
+  const uid = await db.get(`usernames/${username}`);
+  const data = await db.get(`users/${uid}`);
   if (!data || !(await argon2.verify(data.password, password))) return error(res, 401, "Invalid credentials");
-  if (await newsession(res, username)) res.json({ status: 200 });
+  if (await newsession(res, uid)) res.json({ status: 200 });
 }));
 
 app.post("/send", requireAuth(), wrap(async (req, res) => {
-  const sender = req.username;
+  const senderUid = req.uid;
   const { receiver, content } = req.body;
-  const [rcvrdata, sndr] = await Promise.all([getVal(`users/${receiver}`), getVal(`users/${sender}`)]);
-  if (!rcvrdata) return;
-  const seen = sender === receiver;
+  const receiverUid = await db.get(`usernames/${receiver}`);
+  
+  const seen = senderUid === receiverUid;
   const date = Date.now();
-  await Promise.all([
-    db.ref(`chats/${chatKey(sender, receiver)}`).push().set({ sender, receiver, content, date, seen }),
-    insertdb(`inboxes/inbox-${receiver}`, sender, { fullname: sndr.fullname, profile: sndr.profile, content, date, seen, sender }, 0),
-    insertdb(`inboxes/inbox-${sender}`, receiver, { fullname: rcvrdata.fullname, profile: rcvrdata.profile, content, date, seen, sender }, 0),
-  ]);
+
+  await db.insert(`chats/${senderUid}/${receiverUid}`, {
+    content,
+    date,
+    seen
+  });
+
+  await db.insert(`conversations/${chatKey(senderUid, receiverUid)}`, {
+    content,
+    senderUid,
+    date,
+    seen
+  });
+
   res.json({ status: 200 });
 }));
 
@@ -130,21 +122,23 @@ app.get("/firebase-token", requireAuth((res) => error(res, 401, "Unauthorized"))
 }));
 
 app.post("/add-known", requireAuth((res) => error(res, 401, "Unauthorized")), wrap(async (req, res) => {
-  const sender = req.username;
+  const senderUid = req.uid;
   const { username } = req.body;
-  if (sender === username) return error(res, 400, "Cannot add yourself");
-  if (!(await getVal(`users/${username}`))) return error(res, 404, "User not found");
-  await db.ref(`users/${sender}/knowns/${username}`).set(true);
+  const receiverUid = await db.get(`usernames/${username}`);
+  if (senderUid === receiverUid) return error(res, 400, "Cannot add yourself");
+  if (!senderUid || !receiverUid) return error(res, 404, "User not found");
+  await db.insert(`knowns/${senderUid}`, { receiverUid:true });
   res.json({ status: 200 });
 }));
 
-app.post("/chats", requireAuth(), wrap(async (req, res) => {
-  const { username } = req;
+app.post("/conversations", requireAuth(), wrap(async (req, res) => {
+  const userUid = req.uid;
   const { partner } = req.body;
-  const snap = await db.ref(`chats/${chatKey(username, partner)}`).orderByChild("date").once("value");
-  if (!snap.exists()) return;
+  const partnerUid = await db.get(`usernames/${partner}`);
+  const data = await db.get(`conversations/${chatKey(userUid, partnerUid)}`)
+  if (!data) return;
   const chats = {};
-  snap.forEach((c) => { chats[c.key] = c.val(); });
+  data.forEach((c) => { chats[c.key] = c.val(); });
   res.json({ status: 200, chats });
 }));
 
