@@ -5,7 +5,7 @@ const cont = el("#cont");
 let x = api.session();
 console.log(x);
 
-cont.text("Hello").on("click", async ()=>{
+cont.text("Meow").on("click", async ()=>{
     const data = await api.post("/signup", {
         username: "tucker",
         fullname: "Mr. Catman",
