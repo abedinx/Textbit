@@ -20,6 +20,18 @@
     }
 }
 
+html {
+    background: #ffffff;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        background: #000000;
+        color-scheme: dark;
+    }
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
