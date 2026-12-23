@@ -128,14 +128,13 @@ div::-webkit-scrollbar{
     content:"";
     position:absolute;
     inset:0;
-    background:linear-gradient(
-        120deg,
-        transparent,
-        rgba(205, 205, 244, 0.35),
-        rgba(252, 215, 233, 0.35),
+    background:radial-gradient(
+        circle,
+        rgba(132, 132, 232, 0.35),
         transparent
     );
     border-radius:2rem;
+    border: 1px solid rgba(132, 132, 232);
     opacity:0;
     pointer-events: none;
 }
