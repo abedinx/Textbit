@@ -91,6 +91,7 @@ div::-webkit-scrollbar{
     height:3rem;
     background:var(--card-color);
     border-radius:2rem;
+    border:1px solid var(--border-color);
 }
 #side-box{
     position:fixed;
