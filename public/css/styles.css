@@ -116,7 +116,7 @@ div::-webkit-scrollbar{
         z-index:1;
     }
     .nav-item{
-        width:1dvh;
-        height:1dvh;
+        width:8dvh;
+        height:8dvh;
     }
 }
