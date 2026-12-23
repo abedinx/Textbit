@@ -115,4 +115,8 @@ div::-webkit-scrollbar{
         bottom:1rem;
         z-index:1;
     }
+    .nav-item{
+        width:1dvh;
+        height:1dvh;
+    }
 }
