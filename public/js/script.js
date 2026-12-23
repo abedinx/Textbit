@@ -14,3 +14,12 @@ cont.text("Meow").on("click", async ()=>{
 
     if(data.status === 400) console.log(data.msg);
 });
+
+const navItem = el(".nav-item");
+
+navItem.on("click", (e)=> {
+    const element = e.currentTarget;
+    element.classList.remove("animate");
+    void element.offsetWidth;
+    element.classList.add("animate");
+});
