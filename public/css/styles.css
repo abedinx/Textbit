@@ -131,8 +131,8 @@ div::-webkit-scrollbar{
     background:linear-gradient(
         120deg,
         transparent,
-        rgba(99,102,241,0.35),
-        rgba(236, 72, 153, 0.35),
+        rgba(205, 205, 244, 0.35),
+        rgba(252, 215, 233, 0.35),
         transparent
     );
     border-radius:2rem;
