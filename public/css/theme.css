@@ -23,6 +23,8 @@
         --border-color: #333333;
         --post-icon: url("../res/posts_white.png");
         --post-icon-active: url("../res/posts_white_active.png");
+        --chat-icon: url("../res/chats_white.png");
+        --chat-icon-active: url("../res/chats_white_active.png");
     }
 }
 
