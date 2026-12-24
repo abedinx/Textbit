@@ -118,3 +118,10 @@ div::-webkit-scrollbar{
 #posts-nav.active{
     background-image: var(--post-icon-active);
 }
+
+#chats-nav {
+    background-image: var(--chat-icon);
+}
+#chats-nav.active{
+    background-image: var(--chat-icon-active);
+}
