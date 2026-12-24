@@ -59,6 +59,9 @@ div::-webkit-scrollbar{
     border-radius:2rem;
     border:1px solid var(--border-color);
     position: relative;
+    background-size:60% 60%;
+    background-position:center;
+    background-repeat:no-repeat;
 }
 #side-box{
     position:fixed;
@@ -109,29 +112,9 @@ div::-webkit-scrollbar{
     animation: flash 0.6s ease-out forwards;
 }
 
-.nav-item.active::after {
-    opacity: 1;
-    background: radial-gradient(
-        circle,
-        rgba(106, 106, 198, 0.35),
-        var(--card-color)
-    );
-    border:none;
-}
-.nav-icon {
-    width:1.5rem;
-    height:1.5rem;
-    z-index:1;
-    justify-self: center;
-    align-self:center;
-    background-size:100% 100%;
-    background-position:center;
-    background-repeat:no-repeat;
-}
-
-#posts-icon {
+#posts-nav {
     background-image: var(--post-icon);
 }
-#posts-icon.active{
+#posts-nav.active{
     background-image: var(--post-icon-active);
 }

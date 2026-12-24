@@ -20,21 +20,12 @@ const navBar = el("#nav-bar");
 navBar.html(navBtn("posts")+navBtn("chats")+navBtn("knowns")+navBtn("profile"));
 
 const navItem = el(".nav-item");
-const navIcon = el(".nav-icon");
 
 navItem.on("click", (e)=> {
     navItem.removeClass("active");
-    navIcon.removeClass("active");
     const element = e.currentTarget;
     element.classList.remove("animate");
     void element.offsetWidth;
     element.classList.add("animate");
-    element.firstElementChild.classList.add("active");
-
-    setTimeout(() => {
-        element.classList.add("active");
-        element.classList.remove("animate");
-    }, 400);
-
-
+    element.classList.add("active");
 });

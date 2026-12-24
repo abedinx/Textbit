@@ -8,6 +8,8 @@
     --border-color: #e5e7eb;
     --post-icon: url("../res/posts_black.png");
     --post-icon-active: url("../res/posts_black_active.png");
+    --chat-icon: url("../res/chats_black.png");
+    --chat-icon-active: url("../res/chats_black_active.png");
 }
 
 @media (prefers-color-scheme: dark) {
