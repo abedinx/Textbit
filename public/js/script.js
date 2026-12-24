@@ -26,6 +26,7 @@ navItem.on("click", (e)=> {
 
     setTimeout(() => {
         element.classList.add("active");
+        element.classList.remove("animate");
     }, 400);
 
 
