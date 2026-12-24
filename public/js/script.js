@@ -29,10 +29,10 @@ navItem.on("click", (e)=> {
     element.classList.remove("animate");
     void element.offsetWidth;
     element.classList.add("animate");
+    element.firstElementChild.classList.add("active");
 
     setTimeout(() => {
         element.classList.add("active");
-        element.firstElementChild.classList.add("active");
         element.classList.remove("animate");
     }, 400);
 
