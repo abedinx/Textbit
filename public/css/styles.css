@@ -118,3 +118,20 @@ div::-webkit-scrollbar{
     );
     border:none;
 }
+.nav-icon {
+    width:1.5rem;
+    height:1.5rem;
+    z-index:1;
+    justify-self: center;
+    align-self:center;
+    background-size:100% 100%;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+#posts-icon {
+    background-image: var(--post-icon);
+}
+#posts-icon.active{
+    background-image: var(--post-icon-active);
+}

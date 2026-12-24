@@ -6,6 +6,8 @@
     --primary-color: #2563eb;
     --card-color: #f3f4f6;
     --border-color: #e5e7eb;
+    --post-icon: url("../res/posts_black.png");
+    --post-icon-active: url("../res/posts_black_active.png");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +19,8 @@
         --primary-color: #60a5fa;
         --card-color: #1e1e1e;
         --border-color: #333333;
+        --post-icon: url("../res/posts_white.png");
+        --post-icon-active: url("../res/posts_white_active.png");
     }
 }
 
