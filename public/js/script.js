@@ -18,8 +18,16 @@ cont.text("Meow").on("click", async ()=>{
 const navItem = el(".nav-item");
 
 navItem.on("click", (e)=> {
+    navItem.removeClass("active");
     const element = e.currentTarget;
     element.classList.remove("animate");
     void element.offsetWidth;
     element.classList.add("animate");
+
+    setTimeout(() => {
+        element.classList.add("active");
+        element.classList.remove("animate");
+    }, 300);
+
+
 });

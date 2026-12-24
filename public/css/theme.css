@@ -1,0 +1,33 @@
+:root {
+    color-scheme: light;
+
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --primary-color: #2563eb;
+    --card-color: #f3f4f6;
+    --border-color: #e5e7eb;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+
+        --bg-color: #000000;
+        --text-color: #ffffff;
+        --primary-color: #60a5fa;
+        --card-color: #1e1e1e;
+        --border-color: #333333;
+    }
+}
+
+html {
+    background: #ffffff;
+    color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        background: #000000;
+        color-scheme: dark;
+    }
+}

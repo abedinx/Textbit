@@ -1,0 +1,5 @@
+@keyframes flash {
+    0% { opactiy: 0; }
+    30% { opacity: 1; }
+    100% { opacity: 0; }
+}
