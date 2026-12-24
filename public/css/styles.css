@@ -106,13 +106,13 @@ div::-webkit-scrollbar{
 }
 
 .nav-item.animate::after{
-    animation: flash 0.6s ease-out forwards;
+    animation: flash 0.6s ease-out;
 }
 
 .nav-item.active {
     background: radial-gradient(
         circle,
-        rgba(132, 132, 232, 0.35),
-        transparent
+        rgba(106, 106, 198, 0.35),
+        var(--card-color)
     );
 }
