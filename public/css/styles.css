@@ -89,8 +89,8 @@ div::-webkit-scrollbar{
         left:0;
     }
     .nav-item{
-        width:3rem;
-        height:3rem;
+        width:6.8dvh;
+        height:6.8dvh;
     }
 }
 
