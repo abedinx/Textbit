@@ -125,3 +125,10 @@ div::-webkit-scrollbar{
 #chats-nav.active{
     background-image: var(--chat-icon-active);
 }
+
+#knowns-nav {
+    background-image: var(--known-icon);
+}
+#knowns-nav.active{
+    background-image: var(--known-icon-active);
+}

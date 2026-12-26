@@ -10,6 +10,8 @@
     --post-icon-active: url("../res/posts_black_active.png");
     --chat-icon: url("../res/chats_black.png");
     --chat-icon-active: url("../res/chats_black_active.png");
+    --known-icon: url("../res/knowns_black.png");
+    --known-icon-active: url("../res/knowns_black_active.png");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +27,8 @@
         --post-icon-active: url("../res/posts_white_active.png");
         --chat-icon: url("../res/chats_white.png");
         --chat-icon-active: url("../res/chats_white_active.png");
+        --known-icon: url("../res/knowns_white.png");
+        --known-icon-active: url("../res/knowns_white_active.png");
     }
 }
 
