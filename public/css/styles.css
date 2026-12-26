@@ -114,8 +114,8 @@ div::-webkit-scrollbar{
 }
 
 .nav-icon{
-    width:4.3dvh;
-    height:4.3dvh;
+    width:1.5em;
+    height:1.5em;
     background-size:100% 100%;
     background-position:center;
     background-repeat:no-repeat;
@@ -144,7 +144,7 @@ div::-webkit-scrollbar{
 }
 
 #profile-nav{
-    font-size: 15pt;
+    font-size: 16pt;
     font-weight: 700;
     color:rgba(28, 2, 197, 0.306);
     -webkit-text-stroke:1px rgb(114, 53, 255);
