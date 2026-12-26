@@ -1,6 +1,7 @@
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
+    font-family:sans-serif;
 }
 body::-webkit-scrollbar {
     display: none;
@@ -62,6 +63,8 @@ div::-webkit-scrollbar{
     background-size:60% 60%;
     background-position:center;
     background-repeat:no-repeat;
+    justify-content: center;
+    align-content: center;
 }
 #side-box{
     position:fixed;
@@ -131,4 +134,21 @@ div::-webkit-scrollbar{
 }
 #knowns-nav.active{
     background-image: var(--known-icon-active);
+}
+
+#profile-nav{
+    font-size: 1.3rem;
+    font-weight: 700;
+    color:rgba(28, 2, 197, 0.306);
+    -webkit-text-stroke:1px rgb(114, 53, 255);
+
+}
+#profile-icon{
+    width:1.7rem;
+    height:1.7rem;
+    border-radius:10rem;
+    background:rgba(73, 50, 226, 0.306);
+    align-content:center;
+    justify-content: center;
+    border: 1px solid rgb(114, 53, 255);
 }
