@@ -17,6 +17,9 @@ div::-webkit-scrollbar{
     font-size:1.2rem;
     position: relative;
 }
+.hidden {
+    display:none;
+}
 #top-fade{
     background: linear-gradient(
         to bottom,
