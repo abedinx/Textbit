@@ -115,7 +115,7 @@ div::-webkit-scrollbar{
 .nav-icon{
     width:1.4em;
     height:1.4em;
-    background-size:90% 90%;
+    background-size:100% 100%;
     background-position:center;
     background-repeat:no-repeat;
 }
