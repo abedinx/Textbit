@@ -137,6 +137,8 @@ div::-webkit-scrollbar{
 }
 
 #profile-nav{
+    width:2.555rem;
+    height:2.555rem;
     font-size: 16pt;
     font-weight: 700;
     color:rgba(28, 2, 197, 0.306);
