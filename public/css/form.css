@@ -51,3 +51,8 @@
     grid-auto-flow: column;
     justify-self: center;
 }
+
+.auth-input-error::placeholder{
+    color:rgb(223, 76, 76);
+    opacity:1;
+}
