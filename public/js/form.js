@@ -39,18 +39,19 @@ async function submit() {
         window.location.replace("/");
     }
 }
-password.on("keydown", (e) => {
-    if (e.key === "Enter") {
-        const fn = path === "/" || fullname.raw.value;
-        if (fn && username.raw.value && password.raw.value) submit();
-        else {
-            !fn && fullname.addClass("auth-input-error");
-            !username.raw.value && username.addClass("auth-input-error");
-            !password.raw.value && password.addClass("auth-input-error");
-        }
-        
+
+function submitHandler() {
+    const fn = path === "/" || fullname.raw.value;
+    if (fn && username.raw.value && password.raw.value) submit();
+    else {
+        !fn && fullname.addClass("auth-input-error");
+        !username.raw.value && username.addClass("auth-input-error");
+        !password.raw.value && password.addClass("auth-input-error");
     }
-});
+}
+password.on("keydown", (e) => {if (e.key === "Enter") submitHandler();});
+
+submitBtn.on("click", () => submitHandler());
 
 fullname.on("focus", () => {
     fullname.removeClass("auth-input-error");
