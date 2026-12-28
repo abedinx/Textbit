@@ -24,16 +24,16 @@
     margin-top:1rem;
 }
 .auth-input {
-    width:17rem;
+    width:19rem;
     height:6dvh;
     background:var(--card-color);
     border:1px solid var(--border-color);
-    border-radius:1rem;
+    border-radius:3rem;
     margin-bottom:0.7rem;
     padding-left:0.5rem;
 }
 #submit{
-    width:17rem;
+    width:19rem;
     height:6dvh;
     background: rgb(2 35 91 / 50%);;
     border:1px solid rgb(23 57 194);
