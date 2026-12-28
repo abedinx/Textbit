@@ -10,10 +10,6 @@ const profileNav = el("#profile-icon");
 const authMsg = el("#auth-msg");
 const submitBtn = el("#submit");
 
-let x = await api.post("/signin", {
-    username: "amir",
-    password: "1234"
-});
 
 let path = window.location.pathname;
 if(path === '/') {
