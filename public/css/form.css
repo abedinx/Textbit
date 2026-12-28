@@ -31,12 +31,13 @@
     border-radius:3rem;
     margin-bottom:0.7rem;
     padding-left:0.5rem;
+    font-size:12pt;
 }
 #submit{
     width:19rem;
     height:6dvh;
-    background: rgb(2 35 91 / 50%);;
-    border:1px solid rgb(23 57 194);
+    background: var(--primary-color);
+    border:1px solid var(--primary-border);
     border-radius:3rem;
     margin-top:0.5rem;
     justify-content: center;
