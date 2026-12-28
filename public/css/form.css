@@ -44,6 +44,7 @@
     align-content: center;
     color:var(--text-color);
     font-size:13pt;
+    cursor:pointer;
 }
 #auth-msg{
     margin-top:1rem;
