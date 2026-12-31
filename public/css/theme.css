@@ -13,6 +13,7 @@
     --chat-icon-active: url("../res/chats_black_active.png");
     --known-icon: url("../res/knowns_black.png");
     --known-icon-active: url("../res/knowns_black_active.png");
+    --search-icon: url("../res/search_black.png");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -31,6 +32,7 @@
         --chat-icon-active: url("../res/chats_white_active.png");
         --known-icon: url("../res/knowns_white.png");
         --known-icon-active: url("../res/knowns_white_active.png");
+        --search-icon: url("../res/search_white.png");
     }
 }
 

@@ -5,6 +5,7 @@ import { navBtn } from "./templates.js";
 
 const navItem = el(".nav-item");
 const navIcon = el(".nav-icon");
+const sideBox = el("#side-box");
 
 navItem.on("click", (e)=> {
     navIcon.removeClass("active");
@@ -14,3 +15,4 @@ navItem.on("click", (e)=> {
     element.classList.add("animate");
     element.firstElementChild.classList.add("active");
 });
+
