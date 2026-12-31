@@ -186,6 +186,7 @@ div::-webkit-scrollbar{
     grid-template-columns: 4rem 1fr;
     column-gap:1.5rem;
     margin-top:1rem;
+    animation: fadeUp 0.2s ease-out 0.2s both;
 }
 
 #profile-h-icon{
