@@ -56,3 +56,9 @@
     color:rgb(223, 76, 76);
     opacity:1;
 }
+
+#auth-error{
+    justify-self:center;
+    margin-top:0.5rem;
+    color:rgb(223, 76, 76);
+}

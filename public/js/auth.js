@@ -8,6 +8,7 @@ const submitBtn = el("#submit");
 const fullname = el("#fullname");
 const username = el("#username");
 const password = el("#password");
+const authError = el("#auth-error");
 
 let path = window.location.pathname;
 fullname.on("keydown", (e) => {
@@ -23,19 +24,25 @@ username.on("keydown", (e) => {
 
 async function submit() {
     if (path === "/") {
-        await api.post("/signin", {
+        const res = await api.post("/signin", {
             username: username.raw.value,
             password: password.raw.value
         });
-        window.location.reload();
+        if (res.status === 200) window.location.reload();
+        else {
+            authError.show().text("Invalid Credentials!");
+        }
     }
     else {
-        await api.post("/signup", {
+        const res = await api.post("/signup", {
             fullname: fullname.raw.value,
             username: username.raw.value,
             password: password.raw.value
         });
-        window.location.replace("/");
+        if (res.status === 200) window.location.replace("/");
+        else {
+            authError.show().text("Account Creation Failed!");
+        }
     }
 }
 

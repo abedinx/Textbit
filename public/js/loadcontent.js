@@ -1,4 +1,5 @@
 import el from "./selector.js";
+import api from "./api.js";
 
 const container = el("#container");
 const profileNav = el("#profile-nav");
@@ -56,6 +57,10 @@ function profile_active() {
     }
     el("#profile-h-name").text(user.fullname);
     el("#profile-h-username").text("@"+user.username);
+    el("#signout-btn").on("click", async () => {
+        await api.get("/signout");
+        window.location.reload();
+    });
     profileCont.show();
 }
 

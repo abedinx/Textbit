@@ -142,6 +142,15 @@ app.post("/conversations", requireAuth(), wrap(async (req, res) => {
   res.json({ status: 200, chats });
 }));
 
+app.get("/signout", (req, res) => {
+  res.clearCookie("session", {
+    path: "/",
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax"
+  });
+});
+
 app.get("*", (req, res) => res.sendFile(path.join(import.meta.dirname, "public", "index.html")));
 
 if (process.env.VERCEL !== "1") app.listen(3000);

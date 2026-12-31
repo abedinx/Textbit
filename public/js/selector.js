@@ -23,6 +23,7 @@ export default function el(a) {
 
     show() {
       for (const n of nodes) n.classList.remove("hidden");
+      return this;
     },
 
     toggle(force) {
