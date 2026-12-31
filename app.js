@@ -149,6 +149,7 @@ app.get("/signout", (req, res) => {
     secure: true,
     sameSite: "lax"
   });
+  res.redirect("/");
 });
 
 app.get("*", (req, res) => res.sendFile(path.join(import.meta.dirname, "public", "index.html")));
