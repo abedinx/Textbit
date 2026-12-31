@@ -46,6 +46,7 @@ function known_active() {
 function profile_active() {
     navIcon.removeClass("active");
     profileIcon.addClass("active");
+    searchBox.hide();
     boxContent.hide();
     const profileCont = el("#profile-container");
     const profileHIcon = el("#profile-h-icon");
@@ -56,7 +57,6 @@ function profile_active() {
     el("#profile-h-name").text(user.fullname);
     el("#profile-h-username").text("@"+user.username);
     profileCont.show();
-    searchBox.show();
 }
 
 export default function loadContent(session) {

@@ -102,6 +102,10 @@ div::-webkit-scrollbar{
         width:6.8dvh;
         height:6.8dvh;
     }
+    .box-content{
+        padding-left:1rem;
+        padding-right:1rem;
+    }
 }
 
 .nav-item::after{
@@ -185,8 +189,43 @@ div::-webkit-scrollbar{
 #profile-heading{
     grid-template-columns: 4rem 1fr;
     column-gap:1.5rem;
-    margin-top:1rem;
+    margin-top:2rem;
     animation: fadeUp 0.2s ease-out 0.2s both;
+    justify-self: center;
+}
+
+#profile-container{
+    width:100%;
+    padding-left:1rem;
+    padding-right:1rem;
+}
+
+.profile-option {
+    animation: fadeUp 0.2s ease-out 0.3s both;
+    background-size:2rem;
+    background-position: 0.5rem center;
+    background-repeat: no-repeat;
+    height:3.5rem;
+    width:100%;
+    padding-left:3rem;
+    align-content: center;
+    justify-self: left;
+    cursor:default;
+    box-sizing: border-box;
+    border-radius:0.5rem;
+    font-size:16pt;
+}
+.profile-option:hover{
+    background-color: var(--card-color);
+}
+
+#profile-info-btn{
+    margin-top:0.5rem;
+    background-image: var(--profile-info-icon);
+}
+#signout-btn{
+    background-image: url("../res/logout.png");
+
 }
 
 #profile-h-icon{

@@ -14,6 +14,7 @@
     --known-icon: url("../res/knowns_black.png");
     --known-icon-active: url("../res/knowns_black_active.png");
     --search-icon: url("../res/search_black.png");
+    --profile-info-icon: url("../res/profile_info_black.png");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,6 +34,7 @@
         --known-icon: url("../res/knowns_white.png");
         --known-icon-active: url("../res/knowns_white_active.png");
         --search-icon: url("../res/search_white.png");
+        --profile-info-icon: url("../res/profile_info_white.png");
     }
 }
 
