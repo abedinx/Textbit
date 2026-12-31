@@ -30,18 +30,27 @@
             <div id="top-fade"></div>
             <div id="side-box">
                 <input id="search-box" type="text"/>
-                
+                <div id="posts-container"></div>
+                <div id="chats-container" class="box-content hidden"></div>
+                <div id="knowns-container" class="box-content hidden"></div>
+                <div id="profile-container" class="box-content hidden">
+                    <div id="profile-heading">
+                        <div id="profile-h-icon"></div>
+                        <div id="profile-h-name"></div>
+                        <div id="profile-h-username"></div>
+                    </div>
+                </div>
             </div>
             <div id="chat-container"></div>
             <div id="nav-bar">
-                <div id="posts-nav" class="nav-item"><div id="posts-icon" class="nav-icon"></div></div>
+                <div id="posts-nav" class="nav-item"><div id="posts-icon" class="nav-icon active"></div></div>
                 <div id="chats-nav" class="nav-item"><div id="chats-icon" class="nav-icon"></div></div>
                 <div id="knowns-nav" class="nav-item"><div id="knowns-icon" class="nav-icon"></div></div>
                 <div id="profile-nav" class="nav-item"><div id="profile-icon" class="nav-icon"></div></div>
             </div>
             <div id="bottom-fade"></div>
         </div>
-        <script type="module" src="js/form.js"></script>
+        <script type="module" src="js/auth.js"></script>
         <script type="module" src="js/script.js"></script>
     </body>
 </html>

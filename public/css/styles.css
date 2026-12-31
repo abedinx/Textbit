@@ -78,6 +78,8 @@ div::-webkit-scrollbar{
     overflow-y:auto;
     overflow-x:hidden;
     box-sizing: border-box;
+    justify-items: center;
+    align-content:start;
 }
 @media (max-width: 768px) {
     #side-box{
@@ -153,9 +155,6 @@ div::-webkit-scrollbar{
 
 #profile-nav{
     font-size: 16pt;
-    font-weight: 700;
-    color:rgba(28, 2, 197, 0.306);
-    -webkit-text-stroke:1px rgb(114, 53, 255);
     justify-items: center;
     align-items:center;
 }
@@ -181,4 +180,38 @@ div::-webkit-scrollbar{
     padding-left: 3rem;
     font-size:13pt;
     padding-right:1rem;
+}
+
+#profile-heading{
+    grid-template-columns: 4rem 1fr;
+    column-gap:1.5rem;
+    margin-top:1rem;
+}
+
+#profile-h-icon{
+    width:4rem;
+    height:4rem;
+    font-size:22pt;
+    grid-row: 1 / span 2;
+}
+#profile-h-name{
+    align-content:center;
+}
+#profile-h-username{
+    grid-column: 2;
+    grid-row:2;
+    align-content:center;
+    color:grey;
+}
+
+.default-profile{
+    background:rgba(28, 2, 197, 0.306);
+    justify-content: center;
+    align-content: center;
+    border:1px solid rgb(114, 53, 255);
+    -webkit-text-stroke:1px rgb(114, 53, 255);
+    color:rgba(28, 2, 197, 0.306);
+    font-weight: 700;
+    border-radius:50%;
+    cursor:default;
 }

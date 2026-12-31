@@ -1,9 +1,8 @@
 import el from "./selector.js";
 import api from "./api.js";
+import loadContent from "./loadcontent.js";
 
-const container = el("#container");
 const authContainer = el("#auth-container");
-const profileNav = el("#profile-icon");
 const authMsg = el("#auth-msg");
 const submitBtn = el("#submit");
 const fullname = el("#fullname");
@@ -13,12 +12,12 @@ const password = el("#password");
 let path = window.location.pathname;
 fullname.on("keydown", (e) => {
     if (e.key === "Enter") {
-        if (fullname.raw.value) username.first.focus();
+        if (fullname.raw.value) username.raw.focus();
     }
 });
 username.on("keydown", (e) => {
     if (e.key === "Enter") {
-        if (username.raw.value) password.first.focus();
+        if (username.raw.value) password.raw.focus();
     }
 });
 
@@ -64,10 +63,7 @@ password.on("focus", () => {
 });
 if(path === '/') {
     let session = await api.get("/session");
-    if (session.status === 200) {
-        profileNav.html(session.userdata.fullname.charAt(0));
-        container.show();
-    }
+    if (session.status === 200) loadContent(session);
     else {
         fullname.hide();
         submitBtn.text("Signin");
