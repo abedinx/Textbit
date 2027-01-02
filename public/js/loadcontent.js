@@ -20,23 +20,7 @@ let currentState = {
     sideBox: "posts"
 };
 
-let knowns = [
-    {
-        fullname: "Tom Cruise",
-        username: "tom",
-        profile: "default"
-    },
-    {
-        fullname: "Tom Hanks",
-        username: "tom1",
-        profile: "default"
-    },
-    {
-        fullname: "Tom Holland",
-        username: "tom2",
-        profile: "default"
-    }
-];
+let knowns = [];
 
 function post_active() {
     navIcon.removeClass("active");
@@ -99,9 +83,11 @@ function known_search_item(item) {
 }
 
 function search_item(item) {
-    const searched_item = `<div id="${id}" class="searched-item">
-    <div class="searched-icon"></div><div class="searched-name"></div>
-    <div class="searched-username"></div><div class="add-known-btn"></div></div>`;
+    const profile = item.profile === "default" ? item.fullname.charAt(0) : "";
+    const style = item.profile === "default" ? "":`style="background-image:url('${item.profile}');"`;
+    const searched_item = `<div id="${item.username}" class="searched-item">
+    <div class="searched-icon" ${style}>${profile}</div><div class="searched-name">${item.fullname}</div>
+    <div class="searched-username">@${item.username}</div><div class="add-known-btn"></div></div>`;
     return searched_item;
 }
 function known_search_active(username) {
@@ -115,14 +101,25 @@ function known_search_active(username) {
     });
     searchCont.show();
 }
-function search_active(username) {
+function search_active(res) {
     boxContent.hide();
     const searchCont = el("#search-container");
+    if (res.status === 404) {
+        searchCont.addClass("empty-search");
+        searchCont.html("No user found");
+        console.log(res);
+    }
+    else {
+        searchCont.removeClass("empty-search");
+        searchCont.html(search_item(res));
+    }
     searchCont.show();
 }
 
 export default function loadContent(session) {
     user = session.userdata;
+    knowns = session.knownList;
+    console.log(knowns);
     searchBox.raw.placeholder = "Search Username";
     if (user.profile === "default"){
         profileIcon.addClass("default-profile");
@@ -146,9 +143,21 @@ navItem.on("click", (e)=> {
 searchBox.on("input", () => {
     const input = searchBox.raw.value;
     const cs = currentState.sideBox;
-    if (input != "") known_search_active(searchBox.raw.value);
+    if (input != "") known_search_active(input);
     else if (cs === "posts") post_active();
     else if (cs === "chats") chat_active();
     else if (cs === "knowns") known_active();
     else profile_active();
+});
+
+searchBox.on("keydown", async (e) => {
+    if (e.key === "Enter") {
+        const input = searchBox.raw.value;
+        if (input != "") {
+            const res = await api.post("/search", {
+                username: input
+            });
+            search_active(res);
+        }
+    }
 });

@@ -54,7 +54,7 @@ app.post("/search", wrap(async (req, res) => {
   const uid = await db.get(`usernames/${username}`);
   const data = username && uid && await db.get(`users/${uid}`);
   if (!data) return error(res, 404, "User not found");
-  res.json({ status: 200, fullname: data.fullname, profile: data.profile });
+  res.json({ status: 200, fullname: data.fullname, username: data.username, profile: data.profile });
 }));
 
 app.post("/signup", wrap(async (req, res) => {

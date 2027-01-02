@@ -301,6 +301,10 @@ div::-webkit-scrollbar{
     color:grey;
     font-size:14pt;
 }
+.empty-search{
+    justify-content: center;
+    padding-top:2rem;
+}
 .known-label {
     grid-row: 1 / span 2;
     justify-content: right;
