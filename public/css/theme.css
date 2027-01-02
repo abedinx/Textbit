@@ -53,3 +53,9 @@ html {
         color-scheme: dark;
     }
 }
+
+input[type="search"]::-webkit-search-cancel-button {
+  transform: scale(1.5);
+  margin-right: 4px;
+  cursor: pointer;
+}

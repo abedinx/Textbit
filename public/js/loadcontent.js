@@ -107,7 +107,6 @@ function search_active(res) {
     if (res.status === 404) {
         searchCont.addClass("empty-search");
         searchCont.html("No user found");
-        console.log(res);
     }
     else {
         searchCont.removeClass("empty-search");
@@ -119,7 +118,6 @@ function search_active(res) {
 export default function loadContent(session) {
     user = session.userdata;
     knowns = session.knownList;
-    console.log(knowns);
     searchBox.raw.placeholder = "Search Username";
     if (user.profile === "default"){
         profileIcon.addClass("default-profile");
