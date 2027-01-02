@@ -15,6 +15,8 @@
     --known-icon-active: url("../res/knowns_black_active.png");
     --search-icon: url("../res/search_black.png");
     --profile-info-icon: url("../res/profile_info_black.png");
+    --notify-icon: url("../res/notification_black.png");
+    --activity-icon: url("../res/activity_black.png");
 }
 
 @media (prefers-color-scheme: dark) {
@@ -35,6 +37,8 @@
         --known-icon-active: url("../res/knowns_white_active.png");
         --search-icon: url("../res/search_white.png");
         --profile-info-icon: url("../res/profile_info_white.png");
+        --notify-icon: url("../res/notification_white.png");
+        --activity-icon: url("../res/activity_white.png");
     }
 }
 

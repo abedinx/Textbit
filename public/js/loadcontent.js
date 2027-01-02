@@ -16,6 +16,27 @@ const knownsIcon = el("#knowns-icon");
 const profileIcon = el("#profile-icon");
 
 let user = {};
+let currentState = {
+    sideBox: "posts"
+};
+
+let knowns = [
+    {
+        fullname: "Tom Cruise",
+        username: "tom",
+        profile: "default"
+    },
+    {
+        fullname: "Tom Hanks",
+        username: "tom1",
+        profile: "default"
+    },
+    {
+        fullname: "Tom Holland",
+        username: "tom2",
+        profile: "default"
+    }
+];
 
 function post_active() {
     navIcon.removeClass("active");
@@ -23,6 +44,7 @@ function post_active() {
     boxContent.hide();
     const postsCont = el("#posts-container");
     postsCont.show();
+    currentState.sideBox = "posts";
     searchBox.show();
 }
 
@@ -31,6 +53,7 @@ function chat_active() {
     chatsIcon.addClass("active");
     boxContent.hide();
     const chatsCont = el("#chats-container");
+    currentState.sideBox = "chats";
     chatsCont.show();
     searchBox.show();
 }
@@ -40,6 +63,7 @@ function known_active() {
     knownsIcon.addClass("active");
     boxContent.hide();
     const knownsCont = el("#knowns-container");
+    currentState.sideBox = "knowns";
     knownsCont.show();
     searchBox.show();
 }
@@ -49,6 +73,7 @@ function profile_active() {
     profileIcon.addClass("active");
     searchBox.hide();
     boxContent.hide();
+    currentState.sideBox = "profile";
     const profileCont = el("#profile-container");
     const profileHIcon = el("#profile-h-icon");
     if (user.profile === "default"){
@@ -62,6 +87,38 @@ function profile_active() {
         window.location.reload();
     });
     profileCont.show();
+}
+
+function known_search_item(item) {
+    const profile = item.profile === "default" ? item.fullname.charAt(0) : "";
+    const style = item.profile === "default" ? "":`style="background-image:url('${item.profile}');"`;
+    const searched_item = `<div id="${item.username}" class="searched-item">
+    <div class="searched-icon" ${style}>${profile}</div><div class="searched-name">${item.fullname}</div>
+    <div class="searched-username">@${item.username}</div><div class="known-label">Known</div></div>`;
+    return searched_item;
+}
+
+function search_item(item) {
+    const searched_item = `<div id="${id}" class="searched-item">
+    <div class="searched-icon"></div><div class="searched-name"></div>
+    <div class="searched-username"></div><div class="add-known-btn"></div></div>`;
+    return searched_item;
+}
+function known_search_active(username) {
+    boxContent.hide();
+    const searchCont = el("#search-container");
+    searchCont.html("");
+    knowns.forEach((item, index) => {
+        if (item.username.includes(username)) {
+            searchCont.append(known_search_item(item));
+        }
+    });
+    searchCont.show();
+}
+function search_active(username) {
+    boxContent.hide();
+    const searchCont = el("#search-container");
+    searchCont.show();
 }
 
 export default function loadContent(session) {
@@ -84,4 +141,14 @@ navItem.on("click", (e)=> {
     else if (element === chatsNav.raw) chat_active();
     else if (element === knownsNav.raw) known_active();
     else if (element === profileNav.raw) profile_active();
+});
+
+searchBox.on("input", () => {
+    const input = searchBox.raw.value;
+    const cs = currentState.sideBox;
+    if (input != "") known_search_active(searchBox.raw.value);
+    else if (cs === "posts") post_active();
+    else if (cs === "chats") chat_active();
+    else if (cs === "knowns") known_active();
+    else profile_active();
 });

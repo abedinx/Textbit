@@ -9,6 +9,7 @@ body::-webkit-scrollbar {
 }
 div{
     display:grid;
+    user-select: none;
 }
 div::-webkit-scrollbar{
     display:none;
@@ -207,7 +208,7 @@ div::-webkit-scrollbar{
     background-repeat: no-repeat;
     height:3.5rem;
     width:100%;
-    padding-left:3rem;
+    padding-left:3.5rem;
     align-content: center;
     justify-self: left;
     cursor:default;
@@ -227,7 +228,12 @@ div::-webkit-scrollbar{
     background-image: url("../res/logout.png");
 
 }
-
+#notify-btn{
+    background-image: var(--notify-icon);
+}
+#activities-btn{
+    background-image: var(--activity-icon);
+}
 #profile-h-icon{
     width:4rem;
     height:4rem;
@@ -254,4 +260,51 @@ div::-webkit-scrollbar{
     font-weight: 700;
     border-radius:50%;
     cursor:default;
+}
+
+#search-container {
+    row-gap: 1rem;
+    width:100%;
+    padding-left:0.5rem;
+    padding-right:0.5rem;
+    box-sizing: border-box;
+    padding-top:1rem;
+}
+.searched-item{
+    width:100%;
+    grid-template-columns: 2.5rem 1fr 1fr;
+    column-gap: 0.5rem;
+    padding:0.5rem;
+    box-sizing: border-box;
+    border-radius:0.5rem;
+}
+.searched-item:hover{
+    background-color: var(--card-color);
+}
+.searched-icon{
+    width:2.5rem;
+    height:2.5rem;
+    grid-row: 1 / span 2;
+    justify-content: center;
+    align-content: center;
+    border:1px solid var(--border-color);
+    background-color:var(--card-color);
+    border-radius:50%;
+    font-weight: 700;
+    color:var(--card-color);
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--text-color) 50%, transparent);
+    font-size:20pt;
+}
+.searched-username {
+    grid-column: 2;
+    grid-row: 2;
+    color:grey;
+    font-size:14pt;
+}
+.known-label {
+    grid-row: 1 / span 2;
+    justify-content: right;
+    align-content:center;
+    font-size:12pt;
+    color:grey;
 }

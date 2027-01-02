@@ -142,13 +142,14 @@ app.post("/conversations", requireAuth(), wrap(async (req, res) => {
   res.json({ status: 200, chats });
 }));
 
-app.get("/signout", (req, res) => {
+app.get("/signout", async (req, res) => {
   res.clearCookie("session", {
     path: "/",
     httpOnly: true,
     secure: true,
     sameSite: "lax"
   });
+  await db.remove(`sessions/${req.cookies.session}`);
   res.redirect("/");
 });
 
